@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上生物 · 选择题题库</title>
 <link rel="dns-prefetch" href="//leovchen.github.io">
-<script src="data/meta.js?v=20261211c" defer></script>
+<script src="data/meta.js?v=20261211d" defer></script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -1000,7 +1000,7 @@ async function fetchJS(url,globalName){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261211c');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261211d');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1008,7 +1008,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261211c','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261211d','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1063,7 +1063,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261211c').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261211d').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1086,7 +1086,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261211c','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261211d','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1098,7 +1098,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261211c','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261211d','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
@@ -1262,11 +1262,16 @@ function renderResumeBar(){
   const total=s.ids.length;
   const cur=Math.min((s.i|0)+1,total);
   host.style.display='';
-  host.innerHTML='<button class="mode wide" onclick="resumeQuiz()" style="width:100%">'+
-    '<h3>继续上次练习</h3>'+
-    '<p>'+esc(s.title||'练习')+' · 第 '+cur+' / '+total+' 题，已答 '+done+' 题</p>'+
-    '<div class="mt"><i>点击直接从上次的位置继续</i></div>'+
-    '<span class="go">继续练习 →</span></button>';
+  host.innerHTML='<button class="mode wide" onclick="resumeQuiz()" style="width:100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;min-height:0;padding:14px 18px;flex-wrap:wrap">'+
+    '<span style="display:block;text-align:left;min-width:0">'+
+      '<h3 style="margin:0 0 4px">继续上次练习</h3>'+
+      '<p style="margin:0">'+esc(s.title||'练习')+' · 第 '+cur+' / '+total+' 题，已答 '+done+' 题</p>'+
+    '</span>'+
+    '<span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">'+
+      '<i style="font-style:normal;font-size:12px;color:var(--ink3)">点击直接从上次的位置继续</i>'+
+      '<span class="go" style="margin:0;white-space:nowrap">继续练习 →</span>'+
+    '</span>'+
+  '</button>';
   return;
 }
 
