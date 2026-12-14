@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-11-k';
+const BUILD = '2026-12-11-l';
 const CORE_CACHE  = 'sz7s-core-'  + BUILD;
 const DATA_CACHE  = 'sz7s-data-'  + BUILD;
 const IMG_CACHE   = 'sz7s-img-'   + BUILD;
@@ -23,8 +23,8 @@ const CORE_ASSETS = [
    改为运行时首次请求时缓存，用户第二次打开就是秒开。 */
 
 /* 后台补缓存清单：拿题/搜索要用，但不阻塞安装 */
-const X_COUNT = 26;   // 解析片数量，随构建同步（当前 x0..x25）
-const WARM_ASSETS = ['./data/d2.js','./data/d1.js','./data/t2.js','./data/t1.js'];
+const X_COUNT = 14;   // 解析片数量，随构建同步（当前 x0..x13，与 meta.exchunks 一致）
+const WARM_ASSETS = ['./data/d0.js','./data/d1.js','./data/t0.js','./data/t1.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
