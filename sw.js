@@ -6,7 +6,7 @@
      · x 解析片 / images 配图      → 用的时候才缓存（stale-while-revalidate）
      · 导航请求                    → network-first，离线回落缓存
    版本号必须随构建同步，否则旧缓存不会失效。 */
-const BUILD = '2026-12-11-l';
+const BUILD = '2026-12-14-n';
 const CORE_CACHE  = 'sz7s-core-'  + BUILD;
 const DATA_CACHE  = 'sz7s-data-'  + BUILD;
 const IMG_CACHE   = 'sz7s-img-'   + BUILD;
@@ -28,11 +28,8 @@ const WARM_ASSETS = ['./data/d0.js','./data/d1.js','./data/t0.js','./data/t1.js'
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
-    const c = await caches.open(CORE_CACHE);
-    // 逐个 add，单个失败不连坐整个安装
-    await Promise.all(CORE_ASSETS.map(u =>
-      c.add(new Request(u, { cache: 'reload' })).catch(() => {})
-    ));
+    // 只建缓存 + 立即激活，绝不在 install 里拉慢源站（否则卡在 installing）
+    await caches.open(CORE_CACHE);
     self.skipWaiting();
   })());
 });

@@ -2,14 +2,39 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2026-12-10-a">
+<script>
+window.__CDN_BOOST=1;window.__CDN_BASE='https://fastly.jsdelivr.net/gh/leovchen/sz7s-hkjq@main/';window.__IMG_BASE='https://gcore.jsdelivr.net/gh/leovchen/sz7s-hkjq@main/';window.__VDATA='20261214n';
+window.cdnUrl=function(rel){
+  if(location.protocol==="https:" && window.__CDN_BASE && /^data\//.test(rel))
+    return window.__CDN_BASE+rel+(rel.indexOf("?")<0?"?v="+window.__VDATA:"");
+  return rel;
+};
+window.imgUrl=function(u){
+  if(!u)return u;
+  if(/^(https?:|data:)/.test(u))return u;
+  if(location.protocol==="https:" && window.__IMG_BASE)
+    return window.__IMG_BASE+u.replace(/^\/?/,"");
+  return u;
+};
+/* 图片 CDN 失败回退同源（捕获阶段，覆盖动态插入的 img / srcset） */
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t && t.tagName==="IMG" && t.src && t.src.indexOf("gcore.jsdelivr")>=0){
+    var raw=(t.getAttribute("src")||t.getAttribute("data-cdn-src")||"");
+    var m=raw.match(/(images\/[^?\s]+)/);
+    if(m){ t.removeAttribute("srcset"); t.src=m[1]; }
+  }
+},true);
+</script>
+<link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin>
+<meta name="build" content="2026-12-14-n">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%232f5a44%22/%3E%3Cpath%20d%3D%22M32%2018v28%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M14%2017c6-2.6%2012-2.6%2018%200v29c-6-2.6-12-2.6-18%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.96%22/%3E%3Cpath%20d%3D%22M50%2017c-6-2.6-12-2.6-18%200v29c6-2.6%2012-2.6%2018%200V17z%22%20fill%3D%22%23fff%22%20opacity%3D%22.82%22/%3E%3Cpath%20d%3D%22M19%2024h8M19%2030h8M37%2024h8M37%2030h8%22%20stroke%3D%22%232f5a44%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.65%22/%3E%3C/svg%3E">
 <title>七上生物 · 选择题题库</title>
-<link rel="preload" href="data/meta.js?v=20261211l" as="script">
-<script src="data/meta.js?v=20261211l" defer></script>
+<script>window.QMETA={"total":730,"papers":43,"points":96,"schools":18,"lessons":{"2":38,"4":75,"3":54,"5":44,"19":14,"6":32,"7":43,"8":65,"9":46,"10":52,"11":60,"12":73,"1":16,"21":10,"17":21,"14":11,"13":19,"20":16,"15":13,"16":17,"22":7,"18":4},"lessonNames":{"2":"生物的特征","4":"植物细胞","3":"学习使用显微镜","5":"动物细胞","19":"真菌","6":"细胞的生活","7":"细胞通过分裂产生新细胞","8":"动物体的结构层次","9":"植物体的结构层次","10":"单细胞生物","11":"藻类、苔藓植物和蕨类植物","12":"种子植物","1":"观察周边环境中的生物","21":"尝试对生物进行分类","17":"微生物的分布","14":"鱼","13":"无脊椎动物","20":"病毒","15":"两栖动物和爬行动物","16":"鸟和哺乳动物","22":"从种到界","18":"细菌"},"chunks":2,"exchunks":14};</script>
 <script defer>
 /* 衬线可用性检测：SimSun 大字号会发毛，检测到只有它时降级为黑体 */
 (function(){
@@ -683,7 +708,7 @@ footer b{color:var(--ink2)}
       </div>
     </div>
     <div class="cw">
-      <img src="images/pep_cover_7a.webp" srcset="images/pep_cover_7a.webp 248w, images/pep_cover_7a_2x.webp 496w" sizes="(max-width:620px) 100vw, 240px" fetchpriority="high" decoding="async" alt="封面">
+      <img src="https://gcore.jsdelivr.net/gh/leovchen/sz7s-hkjq@main/images/pep_cover_7a.webp" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='images/pep_cover_7a.webp'" srcset="https://gcore.jsdelivr.net/gh/leovchen/sz7s-hkjq@main/images/pep_cover_7a.webp 248w, https://gcore.jsdelivr.net/gh/leovchen/sz7s-hkjq@main/images/pep_cover_7a_2x.webp 496w" sizes="(max-width:620px) 100vw, 240px" fetchpriority="high" decoding="async" alt="封面">
       <div class="cap"><b>人教版（2024）《生物学》七年级上册</b><span>2024 年秋新教材</span></div>
     </div>
   </div>
@@ -908,8 +933,10 @@ const $=id=>document.getElementById(id);
 /* 图片路径兜底：无前缀自动补 images/，相对路径保持 */
 function imgSrc(p){
   if(!p)return '';
-  if(/^(images\/|https?:|data:)/.test(p))return p;
-  return 'images/'+p.split('/').pop();
+  var u;
+  if(/^(images\/|https?:|data:)/.test(p))u=p;
+  else u='images/'+p.split('/').pop();
+  return window.imgUrl?window.imgUrl(u):u;
 }
 const esc=s=>(s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const UN=['','第一单元 生物和细胞','第二单元 多种多样的生物'];
@@ -988,9 +1015,9 @@ function unitOf(lesson){
 function loadScript(url){
   return new Promise((res,rej)=>{
     const sc=document.createElement('script');
-    sc.src=url;
+    sc.src=window.cdnUrl?window.cdnUrl(url):url;
     sc.onload=()=>res();
-    sc.onerror=()=>rej(new Error('load fail '+url));
+    sc.onerror=()=>{ if(!sc.dataset.fb){sc.dataset.fb='1';sc.src=url;} else rej(new Error('load fail '+url)); };
     document.head.appendChild(sc);
   });
 }
@@ -998,7 +1025,7 @@ function loadScript(url){
    而不是让浏览器报 "Unexpected token '<'"。普通脚本仍走 <script>。 */
 async function fetchJS(url,globalName){
   try{
-    const r=await fetch(url,{cache:'force-cache'});
+    const r=await fetch(window.cdnUrl?window.cdnUrl(url):url,{cache:'force-cache'});
     if(!r.ok) throw new Error(r.status+' '+url);
     const t=await r.text();
     if(!t || /^\s*</.test(t)) throw new Error('bad payload '+url);
@@ -1011,7 +1038,7 @@ async function fetchJS(url,globalName){
 /* 字典总是最先加载（10KB） */
 async function ensureDict(){
   if(DICT.p.length)return;
-  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261211l');}catch(e){}}
+  if(!window.QDICT){try{await loadScript('data/dict.js?v=20261214n');}catch(e){}}
   if(window.QDICT){DICT=window.QDICT;}
   applyDict();
 }
@@ -1019,7 +1046,7 @@ async function ensureDict(){
 async function ensureCore(u){
   if(LAZY.core[u])return;
   if(LOADING.core[u])return LOADING.core[u];
-  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261211l','QC_'+u).then(()=>{
+  LOADING.core[u]=fetchJS('data/c'+u+'.js?v=20261214n','QC_'+u).then(()=>{
     (window['QC_'+u]||[]).forEach(a=>{
       if(BY_ID[a[0]])return;
       const o={_lite:true};
@@ -1074,7 +1101,7 @@ function rebuildPapers(){
 async function ensureTopic(u){
   if(LAZY.topic[u])return;
   if(LOADING.topic[u])return LOADING.topic[u];
-  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261211l').then(()=>{
+  LOADING.topic[u]=loadScript('data/t'+u+'.js?v=20261214n').then(()=>{
     (window['QT_'+u]||[]).forEach(([id,stem])=>{
       const q=BY_ID[id];
       if(q){q.stem=stem;q.stemBrief=stem;}
@@ -1097,7 +1124,7 @@ async function ensureDetail(ids){await Promise.all(needUnits(ids).map(u=>loadDet
 async function loadDetail(u){
   if(LAZY.detail[u])return;
   if(LOADING.detail[u])return LOADING.detail[u];
-  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261211l','QD_'+u).then(()=>{
+  LOADING.detail[u]=fetchJS('data/d'+u+'.js?v=20261214n','QD_'+u).then(()=>{
     hydrate(window['QD_'+u]);
     LAZY.detail[u]=true;delete LOADING.detail[u];
   }).catch(()=>{delete LOADING.detail[u];});
@@ -1109,7 +1136,7 @@ async function loadExplC(c){
   if(c==null||c<0)return;
   if(LAZY.expl[c])return;
   if(LOADING.expl[c])return LOADING.expl[c];
-  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261211l','QX_'+c).then(()=>{
+  LOADING.expl[c]=fetchJS('data/x'+c+'.js?v=20261214n','QX_'+c).then(()=>{
     (window['QX_'+c]||[]).forEach(ex=>{
       const q=BY_ID[ex.id];
       if(!q)return;
